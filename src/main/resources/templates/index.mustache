@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/vendor/pretendard/pretendardvariable.css">
     <link href="/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="/css/app.css?v=20261125r">
+    <link rel="stylesheet" href="/css/app.css?v=20261209b">
     <script src="/vendor/chartjs/chart.umd.min.js"></script>
 </head>
 <body>
@@ -460,6 +460,12 @@
                         <span id="importFileName" class="sf-import-filename d-none"></span>
                     </div>
                     <input type="file" id="importFileInput" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="d-none">
+                    {{#demoAccount}}
+                    <p class="sf-import-sample">
+                        예시 파일로 먼저 테스트해 보세요.
+                        <a href="/samples/subflow-import-sample.csv" download>예시 CSV 다운로드</a>
+                    </p>
+                    {{/demoAccount}}
                 </div>
 
                 <div id="importStep2" class="d-none">

@@ -8,6 +8,8 @@ import com.subflow.subscription.service.SubscriptionStatisticsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.env.Environment;
 import org.springframework.core.env.Profiles;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -31,6 +33,13 @@ public class SubscriptionViewController {
         model.addAttribute("subscriptions", subscriptions);
         model.addAttribute("subscriptionCount", subscriptions.size());
         model.addAttribute("localProfile", environment.acceptsProfiles(Profiles.of("local")));
+        model.addAttribute("demoAccount", isDemoAccount());
         return "index";
+    }
+
+    private boolean isDemoAccount() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        return authentication != null && authentication.getAuthorities().stream()
+                .anyMatch(authority -> "ROLE_DEMO".equals(authority.getAuthority()));
     }
 }

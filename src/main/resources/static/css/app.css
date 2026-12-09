@@ -2417,6 +2417,8 @@ body { background: #ffffff; }
 .sf-import-drop i { margin-bottom: 6px; color: var(--sf-primary); font-size: 30px; }
 .sf-import-drop strong { font-size: 14px; }
 .sf-import-drop small { color: var(--sf-muted); font-size: 12.5px; }
+.sf-import-sample { margin: 12px 0 0; color: var(--sf-muted); font-size: 12.5px; text-align: center; }
+.sf-import-sample a { color: var(--sf-primary); font-weight: 650; }
 
 .sf-import-filename {
     margin-top: 10px;
