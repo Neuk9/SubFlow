@@ -37,7 +37,7 @@ class CurrentUserProviderTest {
     @Test
     @DisplayName("oauth 모드에서 인증이 없으면 401 예외를 던진다")
     void oauthModeThrowsWithoutAuthentication() {
-        var provider = new CurrentUserProvider(userRepository, new AuthProperties(AuthMode.OAUTH));
+        var provider = new CurrentUserProvider(userRepository, new AuthProperties(AuthMode.OAUTH, false));
         SecurityContextHolder.clearContext();
 
         assertThatThrownBy(provider::getCurrentUserEmail)
@@ -48,7 +48,7 @@ class CurrentUserProviderTest {
     @Test
     @DisplayName("oauth 모드에서 익명 인증이면 401 예외를 던진다")
     void oauthModeThrowsForAnonymousAuthentication() {
-        var provider = new CurrentUserProvider(userRepository, new AuthProperties(AuthMode.OAUTH));
+        var provider = new CurrentUserProvider(userRepository, new AuthProperties(AuthMode.OAUTH, false));
         SecurityContextHolder.getContext().setAuthentication(
                 new AnonymousAuthenticationToken("key", "anonymousUser",
                         List.of(new SimpleGrantedAuthority("ROLE_ANONYMOUS"))));
@@ -61,7 +61,7 @@ class CurrentUserProviderTest {
     @Test
     @DisplayName("oauth 모드에서 OAuth2 주체의 이메일이 없으면 401 예외를 던진다")
     void oauthModeThrowsWhenEmailMissing() {
-        var provider = new CurrentUserProvider(userRepository, new AuthProperties(AuthMode.OAUTH));
+        var provider = new CurrentUserProvider(userRepository, new AuthProperties(AuthMode.OAUTH, false));
         var user = new DefaultOAuth2User(List.of(new SimpleGrantedAuthority("ROLE_USER")),
                 Map.of("sub", "g-1"), "sub");
         SecurityContextHolder.getContext().setAuthentication(
@@ -75,7 +75,7 @@ class CurrentUserProviderTest {
     @Test
     @DisplayName("oauth 모드에서 OAuth2 주체의 이메일을 반환한다")
     void oauthModeReadsEmailFromOAuth2User() {
-        var provider = new CurrentUserProvider(userRepository, new AuthProperties(AuthMode.OAUTH));
+        var provider = new CurrentUserProvider(userRepository, new AuthProperties(AuthMode.OAUTH, false));
         var user = new DefaultOAuth2User(List.of(new SimpleGrantedAuthority("ROLE_USER")),
                 Map.of("email", "a@b.com"), "email");
         SecurityContextHolder.getContext().setAuthentication(
@@ -87,7 +87,7 @@ class CurrentUserProviderTest {
     @Test
     @DisplayName("demo 모드에서 인증이 없으면 데모 소유자를 사용한다")
     void demoModeUsesLocalOwnerWhenNoAuthentication() {
-        var provider = new CurrentUserProvider(userRepository, new AuthProperties(AuthMode.DEMO));
+        var provider = new CurrentUserProvider(userRepository, new AuthProperties(AuthMode.DEMO, false));
         SecurityContextHolder.clearContext();
 
         assertThat(provider.getCurrentUserEmail()).isEqualTo(CurrentUserProvider.LOCAL_OWNER);
@@ -96,7 +96,7 @@ class CurrentUserProviderTest {
     @Test
     @DisplayName("OAuth2 주체가 아니면 authentication 이름을 이메일로 사용한다")
     void usesAuthenticationNameForNonOAuthPrincipal() {
-        var provider = new CurrentUserProvider(userRepository, new AuthProperties(AuthMode.DEMO));
+        var provider = new CurrentUserProvider(userRepository, new AuthProperties(AuthMode.DEMO, false));
         SecurityContextHolder.getContext().setAuthentication(
                 new UsernamePasswordAuthenticationToken("someone@example.com", null,
                         List.of(new SimpleGrantedAuthority("ROLE_DEMO"))));
@@ -107,7 +107,7 @@ class CurrentUserProviderTest {
     @Test
     @DisplayName("demo 모드에서 현재 사용자를 조회한다")
     void demoModeFindsLocalOwner() {
-        var provider = new CurrentUserProvider(userRepository, new AuthProperties(AuthMode.DEMO));
+        var provider = new CurrentUserProvider(userRepository, new AuthProperties(AuthMode.DEMO, false));
         given(userRepository.findByEmail(CurrentUserProvider.LOCAL_OWNER)).willReturn(Optional.of(demo));
 
         assertThat(provider.findCurrentUser()).contains(demo);
@@ -117,7 +117,7 @@ class CurrentUserProviderTest {
     @Test
     @DisplayName("현재 사용자 행이 없으면 requireCurrentUser는 401 예외를 던진다")
     void requireCurrentUserThrowsWhenUserMissing() {
-        var provider = new CurrentUserProvider(userRepository, new AuthProperties(AuthMode.OAUTH));
+        var provider = new CurrentUserProvider(userRepository, new AuthProperties(AuthMode.OAUTH, false));
         var user = new DefaultOAuth2User(List.of(new SimpleGrantedAuthority("ROLE_USER")),
                 Map.of("email", "a@b.com"), "email");
         SecurityContextHolder.getContext().setAuthentication(

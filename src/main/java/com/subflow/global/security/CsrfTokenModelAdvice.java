@@ -19,7 +19,7 @@ import java.util.Set;
 @ControllerAdvice(assignableTypes = {PageController.class, SubscriptionViewController.class})
 public class CsrfTokenModelAdvice {
 
-    private static final Set<String> CSRF_PAGE_PATHS = Set.of("/", "/onboarding", "/settings");
+    private static final Set<String> CSRF_PAGE_PATHS = Set.of("/", "/login", "/onboarding", "/settings");
 
     private final CsrfTokenRepository csrfTokenRepository;
 

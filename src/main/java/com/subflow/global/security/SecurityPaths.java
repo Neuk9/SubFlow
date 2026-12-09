@@ -8,7 +8,7 @@ public final class SecurityPaths {
 
     public static final String[] PUBLIC_PATHS = {
             "/css/**", "/js/**", "/images/**", "/logos/**", "/vendor/**", "/favicon.ico", "/error",
-            "/login", "/privacy", "/terms", "/oauth2/**", "/login/oauth2/**", "/logout"
+            "/login", "/demo-login", "/privacy", "/terms", "/oauth2/**", "/login/oauth2/**", "/logout"
     };
 
     private SecurityPaths() {

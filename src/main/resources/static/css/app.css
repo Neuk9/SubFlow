@@ -2884,6 +2884,9 @@ body { font-size: 16px; }
 .sf-auth-google { display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; border-radius: 980px; background: #ffffff; color: #111111; font-weight: 700; text-decoration: none; }
 .sf-auth-google:hover { background: #f2f2f4; color: #111111; }
 .sf-auth-google-mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #4285F4; color: #ffffff; font-size: 13px; font-weight: 800; }
+.sf-auth-demo { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--sf-border); text-align: center; }
+.sf-auth-demo-btn { padding: 4px 8px; border: 0; background: none; color: var(--sf-muted); font-family: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.sf-auth-demo-btn:hover { color: var(--sf-text-2); }
 .sf-auth-note { margin-top: 18px; color: var(--sf-muted-2); font-size: 12.5px; text-align: center; line-height: 1.6; }
 .sf-auth-note a { color: var(--sf-primary); }
 .sf-onboarding { display: flex; flex-direction: column; gap: 22px; }

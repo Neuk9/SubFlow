@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="dark">
     <title>SubFlow - 로그인</title>
     <link rel="stylesheet" href="/vendor/pretendard/pretendardvariable.css">
-    <link rel="stylesheet" href="/css/app.css?v=20261125n">
+    <link rel="stylesheet" href="/css/app.css?v=20261209a">
 </head>
 <body class="sf-auth-body">
 <main class="sf-auth-card">
@@ -17,6 +17,13 @@
         <span class="sf-auth-google-mark">G</span>
         Google로 시작하기
     </a>
+
+    {{#demoLoginEnabled}}
+    <form class="sf-auth-demo" method="post" action="/demo-login">
+        <input type="hidden" name="_csrf" value="{{_csrf.token}}">
+        <button type="submit" class="sf-auth-demo-btn">데모로 로그인</button>
+    </form>
+    {{/demoLoginEnabled}}
 
     <p class="sf-auth-note">
         계속 진행하면 <a href="/terms">이용약관</a>과 <a href="/privacy">개인정보 처리방침</a>에 동의하는 것으로 봅니다.

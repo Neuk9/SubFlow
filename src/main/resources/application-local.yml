@@ -20,6 +20,7 @@ spring:
 subflow:
   auth:
     mode: demo
+    demo-login-enabled: true
   security:
     allowed-origins:
       - http://localhost:8080

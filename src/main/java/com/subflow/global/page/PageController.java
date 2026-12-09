@@ -19,7 +19,8 @@ public class PageController {
     }
 
     @GetMapping("/login")
-    public String login() {
+    public String login(Model model) {
+        model.addAttribute("demoLoginEnabled", authProperties.demoLoginEnabled());
         return "login";
     }
 

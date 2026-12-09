@@ -68,6 +68,7 @@ SPRING_PROFILES_ACTIVE=local ./gradlew bootRun
 - H2 인메모리 DB (`jdbc:h2:mem:subflow-local`)
 - H2 콘솔: `http://localhost:8080/h2-console` (JDBC URL `jdbc:h2:mem:subflow-local`, 사용자 `sa`, 비밀번호 없음)
 - 로그인 생략 (`local@subflow.dev` 데모 사용자 자동 인증)
+- 로그인 페이지(`/login`)의 `데모로 로그인` 버튼: 데모 계정으로 즉시 로그인 (다른 환경은 `SUBFLOW_DEMO_LOGIN_ENABLED=true`로 노출)
 - 시연용 샘플 구독 6건과 공유 멤버 2건 (서버 재시작 시 초기화)
 
 ### 4. 로컬 PostgreSQL (개발용, 선택)

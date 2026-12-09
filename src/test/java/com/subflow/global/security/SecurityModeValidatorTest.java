@@ -128,7 +128,7 @@ class SecurityModeValidatorTest {
         }
         ObjectProvider<ClientRegistrationRepository> clientRegistrations =
                 beanFactory.getBeanProvider(ClientRegistrationRepository.class);
-        return new SecurityModeValidator(new AuthProperties(mode), properties, clientRegistrations, environment);
+        return new SecurityModeValidator(new AuthProperties(mode, false), properties, clientRegistrations, environment);
     }
 
     private static ClientRegistration googleRegistration() {

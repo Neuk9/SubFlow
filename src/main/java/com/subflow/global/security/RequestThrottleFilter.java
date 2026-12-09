@@ -48,7 +48,8 @@ public class RequestThrottleFilter extends OncePerRequestFilter {
     private static final List<Rule> IP_RULES = List.of(
             new Rule("google-login", null, "/oauth2/authorization/google", KeyType.IP, 20, ONE_MINUTE),
             new Rule("oauth2-callback", null, "/login/oauth2/**", KeyType.IP, 30, ONE_MINUTE),
-            new Rule("login-page", null, "/login", KeyType.IP, 20, ONE_MINUTE)
+            new Rule("login-page", null, "/login", KeyType.IP, 20, ONE_MINUTE),
+            new Rule("demo-login", "POST", "/demo-login", KeyType.IP, 10, ONE_MINUTE)
     );
 
     private static final List<Rule> USER_RULES = List.of(
